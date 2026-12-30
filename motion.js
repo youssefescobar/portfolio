@@ -43,9 +43,9 @@
       gsap.from(pic, { x: -dir * innerWidth * 0.22, ease: "none", scrollTrigger: { trigger: p, containerAnimation: move, start: AR ? "right left" : "left right", end: AR ? "left left" : "right right", scrub: true } });
       gsap.from(text, { y: 60, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: out, scrollTrigger: { trigger: p, containerAnimation: move, start: AR ? "right 45%" : "left 55%", toggleActions: "play none none reverse" } });
     });
-    // each join is sewn shut, stitch by stitch, as it crosses the screen
-    $$(".seam").forEach(s => gsap.from(s.children, { scaleX: 0, transformOrigin: AR ? "100% 50%" : "0% 50%", ease: "power2.out", duration: 0.5, stagger: 0.12,
-      scrollTrigger: { trigger: s, containerAnimation: move, start: AR ? "left 4%" : "left 96%", end: AR ? "left 52%" : "left 48%", scrub: true } }));
+    // each join: the next colour seeps into the panel before it as it crosses the screen
+    $$(".seam").forEach(s => gsap.from(s.children, { scaleX: 0.08, transformOrigin: "100% 50%", ease: "none",
+      scrollTrigger: { trigger: s, containerAnimation: move, start: AR ? "left 0%" : "left 100%", end: AR ? "left 60%" : "left 40%", scrub: true } }));
     // keyboard users: bring the panel that has focus into view
     const focus = e => { const i = panels.indexOf(e.target.closest(".panel")), st = move.scrollTrigger; if (i >= 0) lenis.scrollTo(st.start + (st.end - st.start) * i / (panels.length - 1), { immediate: true }); };
     const keys = e => e.target.matches(":focus-visible") && focus(e);
@@ -53,8 +53,8 @@
     return () => { root.classList.remove("sideways"); track.removeEventListener("focusin", keys); };
   });
 
-  // small screens: panels rise as they arrive, and the joins are sewn as they pass
-  gsap.matchMedia().add("(max-width: 999px)", () => { $$(".seam").forEach(s => gsap.from(s.children, { scaleY: 0, stagger: 0.1, duration: 0.5, scrollTrigger: { trigger: s, start: "top 96%", end: "top 55%", scrub: true } }));
+  // small screens: panels rise as they arrive, and each colour seeps into the one above
+  gsap.matchMedia().add("(max-width: 999px)", () => { $$(".seam").forEach(s => gsap.from(s.children, { scaleY: 0.08, transformOrigin: "50% 100%", ease: "none", scrollTrigger: { trigger: s, start: "top 100%", end: "top 50%", scrub: true } }));
     $$(".panel-pic").forEach(p => gsap.from(p, { y: 70, autoAlpha: 0, duration: 1, ease: out, scrollTrigger: { trigger: p, start: "top 88%" } })); });
 
   // services: a preview follows the pointer

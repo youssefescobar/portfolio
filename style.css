@@ -129,20 +129,18 @@ h3 { font-size: clamp(20px, 1.5vw, 30px); }
 .track-bar { display: none; }
 .sideways #work { height: 100svh; } .sideways .track { display: flex; width: max-content; height: 100%; will-change: transform; }
 .sideways .panel { width: 100vw; height: 100%; grid-template-columns: 4.2fr 7.8fr; gap: clamp(32px, 4vw, 88px); padding-block: 0; padding-inline-end: 0; align-items: center; }
-.sideways .panel .browser { width: max(100%, 118svh); border-start-end-radius: 0; border-end-end-radius: 0; }  .sideways .panel-pic .phone.shot { inset-inline: auto 5%; bottom: -7%; width: clamp(150px, 19%, 260px); }
-.sideways .phones { height: 100%; align-items: center; gap: clamp(24px, 4vw, 96px); padding-inline-end: var(--pad); } .sideways .phones > :nth-child(1) { margin-top: -9svh; } .sideways .phones > :nth-child(2) { margin-top: 17svh; }
+.sideways .panel .browser { width: max(100%, 118svh); border-start-end-radius: 0; border-end-end-radius: 0; }  .sideways .panel-pic .phone.shot { inset-inline: auto 17%; bottom: -7%; width: clamp(150px, 19%, 260px); }
+.sideways .phones { height: 100%; align-items: center; gap: clamp(24px, 4vw, 96px); padding-inline-end: 11vw; } .sideways .phones > :nth-child(1) { margin-top: -9svh; } .sideways .phones > :nth-child(2) { margin-top: 17svh; }
 @media (min-width: 1000px) and (max-height: 760px) { .phones > div { zoom: .85; } }
 @media (min-width: 1000px) and (min-height: 860px) { .phones > div, #try-phone, #demo { zoom: 1.2; } }
 @media (min-width: 1000px) and (min-height: 1200px) { .phones > div, #try-phone, #demo { zoom: 1.5; } }
 .sideways .track-bar { display: block; position: absolute; inset: auto 0 0; height: 6px; background: #00000026; } .track-bar i { display: block; height: 100%; background: var(--marigold); transform: scaleX(0); transform-origin: left; } [dir=rtl] .track-bar i { transform-origin: right; }
 
-/* the projects are sewn together: a row of thread across every join */
-.seam { position: relative; z-index: 3; flex: none; height: 0; display: flex; justify-content: space-evenly; align-items: center; }
-.seam::before { content: ""; position: absolute; inset: -9px 0; background: linear-gradient(#0000, #00000059 50%, #0000); }
-.seam i { position: relative; flex: none; width: 7px; height: 46px; border-radius: 4px; rotate: 16deg; background: linear-gradient(90deg, #ffd766, var(--marigold) 45%, #d99a00); box-shadow: 2px 3px 5px #00000066; }
-.seam i:nth-child(n + 13) { display: none; }
-.sideways .seam { width: 0; height: 100%; flex-direction: column; } .sideways .seam::before { inset: 0 -11px; background: linear-gradient(90deg, #0000, #00000059 50%, #0000); }
-.sideways .seam i { display: block; width: 62px; height: 8px; rotate: -14deg; background: linear-gradient(#ffd766, var(--marigold) 45%, #d99a00); }
+/* the projects seep into each other: the next colour cuts a zigzag into the one before, with a paler wave ahead of it */
+.seam { position: relative; z-index: 3; flex: none; height: 0; }
+.seam i { position: absolute; inset: auto 0 -1px; height: 52px; background: var(--bg); clip-path: polygon(0.00% 100%,7.14% 0,14.29% 100%,21.43% 0,28.57% 100%,35.71% 0,42.86% 100%,50.00% 0,57.14% 100%,64.29% 0,71.43% 100%,78.57% 0,85.71% 100%,92.86% 0,100% 100%); } .seam i:first-child { height: 84px; opacity: .45; }
+.sideways .seam { width: 0; height: 100%; } [dir=rtl] .sideways .seam, [dir=rtl].sideways .seam { scale: -1 1; }
+.sideways .seam i { inset: 0 -1px 0 auto; width: clamp(80px, 7.5vw, 190px); height: auto; clip-path: polygon(100% 0.00%,0 7.14%,100% 14.29%,0 21.43%,100% 28.57%,0 35.71%,100% 42.86%,0 50.00%,100% 57.14%,0 64.29%,100% 71.43%,0 78.57%,100% 85.71%,0 92.86%,100% 100%); } .sideways .seam i:first-child { width: clamp(130px, 12vw, 300px); height: auto; }
 
 /* services: rows from edge to edge */
 .services { border-bottom: 1px solid var(--line); }
@@ -203,7 +201,7 @@ footer { overflow: clip; } .foot { display: flex; flex-wrap: wrap; justify-conte
   :root { --head: 66px; } .top .page { display: none; } .top nav { gap: 18px; }
   .hero-grid { grid-template-columns: 1fr; } .hero-copy { padding: 36px var(--pad); } .hero h1, [lang=ar] .hero h1 { font-size: clamp(42px, 13vw, 120px); } .hero-pic { padding-inline-start: var(--pad); padding-bottom: 56px; } .hero-pic .phone.shot { inset-inline-start: calc(var(--pad) - 8px); bottom: 24px; }
   .proof { grid-template-columns: 1fr 1fr; } .proof a, .proof li:first-child a { padding-inline: var(--pad) 44px; } .proof .icon { inset-inline-end: 14px; width: 20px; } .proof li:nth-child(3) { border-inline-start: 0; } .proof li:nth-child(n + 3) { border-top: 1px solid #ffffff33; }
-  .panel-pic:not(.phones) { padding-bottom: 64px; } .panel-pic .phone.shot { bottom: 24px; } .panel .browser { width: 92%; }
+  .panel-pic:not(.phones) { padding-bottom: 124px; } .panel-pic .phone.shot { bottom: 92px; } .panel-pic.phones { padding-bottom: 84px; } .panel .browser { width: 92%; }
   .services li { grid-template-columns: 1fr; } .services .link { justify-self: start; margin-top: 6px; }
   #try, .start-grid, .case-title, .story, .features, .features:has(> :nth-child(4):last-child), .ends, .gallery { grid-template-columns: 1fr; }
   .route ol { grid-template-columns: 1fr; gap: 40px; } .route li { padding: 0; padding-inline-start: 56px; } .route ol::before { top: 0; bottom: 60px; inset-inline: 14px auto; width: 5px; height: auto; transform: scaleY(var(--drawn)); transform-origin: top !important; }

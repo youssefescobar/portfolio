@@ -115,7 +115,7 @@
   document.getElementById("proof").innerHTML = live.map(p => `<li><a href="${p.link.url}" target="_blank" rel="noopener"><b>${p.name}</b><span>${p.kind}</span>${icon("out")}</a></li>`).join("");
 
   // work: one full-width panel each
-  document.getElementById("projects").innerHTML = PROJECTS.filter(p => p.home !== false).map((p, i) => `${i ? `<div class="seam" aria-hidden="true">${"<i></i>".repeat(22)}</div>` : ""}
+  document.getElementById("projects").innerHTML = PROJECTS.filter(p => p.home !== false).map((p, i) => `${i ? `<div class="seam" style="--bg:${p.bg}" aria-hidden="true"><i></i><i></i></div>` : ""}
     <article class="panel" style="--bg:${p.bg};--fg:${p.fg}">
       <div class="panel-text">
         <p class="kind">${p.kind}${p.status ? `${t(", ", "، ")}${t(p.status.toLowerCase(), p.status)}` : ""}</p>
