@@ -1,4 +1,16 @@
-// Shared by every page: icons, company details, header and footer behaviour.
+// Shared by every page: language, icons, company details, header and footer behaviour.
+// lang.js has already set <html lang dir>. English sits in the HTML, Arabic next to it in data-ar.
+const AR = document.documentElement.lang === "ar";
+const t = (en, ar) => (AR ? ar : en);
+if (AR) {
+  document.querySelectorAll("[data-ar]").forEach(el => (el.textContent = el.dataset.ar));
+  for (const a of ["placeholder", "value", "aria-label", "content"]) document.querySelectorAll(`[data-ar-${a}]`).forEach(el => el.setAttribute(a, el.getAttribute(`data-ar-${a}`)));
+}
+document.querySelectorAll(".lang").forEach(a => {
+  const u = new URL(location.href); u.searchParams.set("lang", AR ? "en" : "ar");
+  a.href = u.search; a.lang = AR ? "en" : "ar"; a.textContent = AR ? "English" : "العربية";
+});
+
 const ICONS = {
   chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -34,13 +46,14 @@ const waLink = text => `https://wa.me/${COMPANY.whatsapp}${text ? `?text=${encod
 document.querySelectorAll("[data-company]").forEach(el => (el.textContent = COMPANY.name));
 document.querySelectorAll("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
 document.querySelectorAll("[data-contact]").forEach(el => {
-  const ways = [["WhatsApp", waLink()]];
+  const ways = [[t("WhatsApp", "واتساب"), waLink()]];
   if (COMPANY.email) ways.push([COMPANY.email, `mailto:${COMPANY.email}`]);
   if (COMPANY.linkedin) ways.push(["LinkedIn", COMPANY.linkedin]);
   el.innerHTML = ways.map(([t, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`).join("");
 });
 
 const browserFrame = (s, lazy = true) => `<div class="browser"><i></i><img src="${s.src}" alt="${s.alt}"${lazy ? ' loading="lazy"' : ""}></div>`;
+const extLink = (p, cls = "link") => `<a class="${cls}" href="${p.link.url}" target="_blank" rel="noopener"><bdi>${p.link.label}</bdi></a>`;
 const phoneFrame = s => `<div class="phone shot"><div class="screen"><img src="${s.src}" alt="${s.alt}" loading="lazy"></div></div>`;
 
 // Fade blocks in the first time they scroll into view. Without JavaScript, everything is simply visible.
@@ -49,5 +62,6 @@ function revealOnScroll(selector) {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px" });
   document.documentElement.classList.add("js");
+  document.documentElement.classList.remove("wait");
   document.querySelectorAll(selector).forEach(el => { if (!el.matches(".route ol")) el.classList.add("reveal"); io.observe(el); });
 }

@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Websites, apps and AI assistants for your business</title>
-<meta name="description" content="We build websites, mobile apps, AI assistants and internal systems for companies that serve people every day. Try some of our work right on the page.">
-<meta property="og:title" content="Websites, apps and AI assistants for your business">
-<meta property="og:description" content="Software for companies that serve people every day. Try some of our work right on the page.">
+<script src="lang.js"></script>
+<title>Software and automation for businesses in Egypt and Saudi Arabia</title>
+<meta name="description" content="Websites, apps, AI assistants, automation and consulting for businesses in Egypt and Saudi Arabia." data-ar-content="مواقع وتطبيقات ومساعدون أذكياء وأتمتة واستشارات للشركات في مصر والسعودية.">
+<meta property="og:title" content="Software and automation for businesses in Egypt and Saudi Arabia">
+<meta property="og:description" content="Websites, apps, AI assistants, automation and consulting for businesses in Egypt and Saudi Arabia.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffc21a">
+<meta name="theme-color" content="#17183b">
 <link rel="icon" href="logos/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,143 +17,140 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
-<a class="skip" href="#work">Skip to our work</a>
-<header class="top">
-  <a class="brand" href="index.html"><img src="logos/mark.svg" alt="" width="34" height="34"><span data-company>GGL Co</span></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#services">What we do</a><a href="#process">How it works</a><a class="btn small" href="#start">Start a project</a></nav>
-</header>
+<a class="skip" href="#services" data-ar="انتقل إلى المحتوى">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logos/mark.svg" alt="" width="34" height="34"><bdi data-company>GGL Co</bdi></a>
+  <nav aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a class="page" href="#services" data-ar="خدماتنا">Services</a><a class="page" href="#work" data-ar="أعمالنا">Work</a><a class="page" href="#process" data-ar="كيف نعمل">How we work</a><a class="lang" href="?lang=ar" lang="ar">العربية</a><a class="btn small" href="#start" data-ar="تواصل معنا">Contact us</a></nav>
+</div></header>
 
 <main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>Software your business can run on</h1>
-      <p class="lead">We build websites, mobile apps and AI assistants for companies that serve people every day.</p>
-      <fieldset class="picker">
-        <legend>Pick a business and try what we built for one like it</legend>
-        <div id="picker"></div>
-      </fieldset>
+<section class="hero ink pattern">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 data-ar="برمجيات وأتمتة للشركات في مصر والسعودية">Software and automation for businesses in Egypt and Saudi Arabia</h1>
+        <p class="lead" data-ar="نطوّر المواقع والتطبيقات والمساعدات الذكية وأنظمة الأعمال، ونقدّم الاستشارات لتعرف من أين تبدأ.">We build websites, apps, AI assistants and business systems, and advise you on where to start.</p>
+        <div class="actions"><a class="btn" href="#start" data-ar="ابدأ مشروعك">Start a project</a><a class="btn line" href="#work" data-ar="شاهد أعمالنا">See our work</a></div>
+      </div>
+      <div class="shots" id="hero-shots"></div>
     </div>
-    <div class="hero-demo">
-      <div id="hero-phone"></div>
-      <p class="caption" id="hero-caption" aria-live="polite"></p>
+    <div class="proof">
+      <h2 data-ar="أعمال لعملائنا يمكنك فتحها الآن">Client work you can open today</h2>
+      <ul id="proof"></ul>
     </div>
   </div>
 </section>
 
+<section class="block mist" id="services"><div class="wrap">
+  <h2 data-ar="خدماتنا">Services</h2>
+  <ul class="services">
+    <li><h3 data-ar="مواقع إلكترونية">Websites</h3><p data-ar="مواقع للشركات وطلبات الحجز وعروض الأسعار، بالعربية والإنجليزية.">Company sites, booking and quote requests, in Arabic and English.</p><a class="link" href="project.html?p=durrah" data-ar="شاهد موقع شركة النقل">See the transport website</a></li>
+    <li><h3 data-ar="تطبيقات الجوال">Mobile apps</h3><p data-ar="تطبيقات أندرويد وآيفون لعملائك أو لفريقك.">Android and iPhone apps for your customers or your team.</p><a class="link" href="project.html?p=munawwara-care" data-ar="شاهد تطبيق الحجاج">See the pilgrim app</a></li>
+    <li><h3 data-ar="مساعدون أذكياء">AI assistants</h3><p data-ar="يجيبون عملاءك ليلًا ونهارًا، ويحوّلون المحادثة إلى فريقك عند الحاجة.">Answer customers day and night, and pass the chat to your team when needed.</p><a class="link" href="project.html?p=areen-stay" data-ar="شاهد مساعد الفندق">See the hotel concierge</a></li>
+    <li><h3 data-ar="الأتمتة">Automation</h3><p data-ar="موافقات وتقارير وتنبيهات ومتابعات تعمل دون جهد يدوي.">Approvals, reports, alerts and follow-ups that run without manual work.</p><a class="link" href="project.html?p=approval-agent" data-ar="شاهد وكيل الموافقات">See the approval agent</a></li>
+    <li><h3 data-ar="أنظمة الأعمال">Business systems</h3><p data-ar="نظام واحد للطلبات والتشغيل والمستحقات بدلًا من الورق وإكسل.">One system for orders, operations and pay, in place of paper and Excel.</p><a class="link" href="project.html?p=dmtc" data-ar="شاهد نظام الأسطول">See the fleet system</a></li>
+    <li><h3 data-ar="الاستشارات">Consulting</h3><p data-ar="ندرس طريقة عملك ونوضح لك ما ينبغي أتمتته أولًا، ولماذا.">We review how you work and show you what to automate first, and why.</p><a class="link" href="#start" data-ar="تحدث معنا">Talk to us</a></li>
+  </ul>
+</div></section>
+
 <section class="wrap block" id="work">
-  <div class="head"><h2>Our work</h2><p>Three of these are live websites and one is on Google Play. Open any of them to see the problem it solved.</p></div>
+  <h2 data-ar="أعمالنا">Our work</h2>
   <div class="work" id="projects"></div>
 </section>
 
-<section class="wrap block" id="services">
-  <div class="head"><h2>What's slowing you down?</h2><p>Most projects start with one of these.</p></div>
-  <div class="needs">
-    <details name="need" open>
-      <summary>We answer the same questions all day</summary>
-      <div><p><b>An AI assistant.</b> It answers customers in Arabic and English using only the information you give it. When it isn't sure, it passes the chat to your team.</p><a href="project.html?p=areen-stay">See the hotel concierge</a></div>
-    </details>
-    <details name="need">
-      <summary>Customers can't find us or book online</summary>
-      <div><p><b>A website that brings in requests.</b> Clear pages, quick quote or booking forms, and an admin area where your team changes prices and photos without calling a developer.</p><a href="project.html?p=durrah">See the transport website</a></div>
-    </details>
-    <details name="need">
-      <summary>We still run on paper, Excel and WhatsApp</summary>
-      <div><p><b>A system built around how you already work.</b> Orders, approvals, inspections, pay and reports in one place, where each person sees only what they need.</p><a href="project.html?p=dmtc">See the bus yard system</a></div>
-    </details>
-    <details name="need">
-      <summary>Our people and customers are out on the move</summary>
-      <div><p><b>A mobile app.</b> Live maps, calls, chat, scanning and alerts for Android and iPhone.</p><a href="project.html?p=munawwara-care">See the pilgrim group app</a></div>
-    </details>
+<section class="block ink pattern" id="try">
+  <div class="wrap try-grid">
+    <div>
+      <h2 data-ar="جرّب بنفسك">Try it yourself</h2>
+      <p class="lead" data-ar="نماذج مصغّرة من أنظمة بنيناها، ببيانات غير حقيقية.">Small versions of systems we built, with made-up data.</p>
+      <fieldset class="picker" aria-label="Choose a business" data-ar-aria-label="اختر نوع النشاط"><div id="picker"></div></fieldset>
+      <a class="link" id="try-link" href="#work" data-ar="شاهد المشروع">See the project</a>
+    </div>
+    <div id="try-phone"></div>
   </div>
 </section>
 
-<section class="route" id="process">
-  <div class="wrap">
-    <div class="head"><h2>How it works</h2><p>You always know which stop you're at.</p></div>
-    <ol>
-      <li style="--i:0"><h3>Talk</h3><p>Tell us what's slow or missing today. Plain words are fine.</p></li>
-      <li style="--i:1"><h3>Plan</h3><p>We write down what the software will do and draw the screens, so you can change things while it's still easy.</p></li>
-      <li style="--i:2"><h3>Build</h3><p>You get a working version to try early, and you see it grow from there.</p></li>
-      <li style="--i:3"><h3>Launch</h3><p>We put it online, show your team how to use it, and stay around to look after it.</p></li>
-    </ol>
-  </div>
+<section class="wrap block route" id="process">
+  <h2 data-ar="كيف نعمل">How we work</h2>
+  <ol>
+    <li style="--i:0"><h3 data-ar="نتحدث">Talk</h3><p data-ar="تخبرنا بما هو بطيء أو ناقص.">You tell us what is slow or missing.</p></li>
+    <li style="--i:1"><h3 data-ar="نخطط">Plan</h3><p data-ar="تعتمد نطاق العمل وتصميم الشاشات.">You approve the scope and the screens.</p></li>
+    <li style="--i:2"><h3 data-ar="نبني">Build</h3><p data-ar="تجرّب نسخًا عاملة أثناء التنفيذ.">You try working versions as we go.</p></li>
+    <li style="--i:3"><h3 data-ar="نطلق">Launch</h3><p data-ar="ندرّب فريقك ونتولى المتابعة.">We train your team and look after it.</p></li>
+  </ol>
 </section>
 
-<section class="start" id="start">
+<section class="block start pattern" id="start">
   <div class="wrap start-grid">
-    <div><h2>Tell us what you need</h2><p class="lead">Tap what fits. We'll turn it into a WhatsApp message you can check before you send it.</p><p class="reach" data-contact></p></div>
+    <div><h2 data-ar="أخبرنا بما تحتاجه">Tell us what you need</h2><p class="lead" data-ar="اختر ما يناسبك ثم أرسله إلينا عبر واتساب.">Choose what fits, then send it to us on WhatsApp.</p></div>
     <form id="brief">
-      <fieldset><legend>I need</legend><div class="chips">
-        <label><input type="checkbox" name="need" value="a website"><span>A website</span></label>
-        <label><input type="checkbox" name="need" value="a mobile app"><span>A mobile app</span></label>
-        <label><input type="checkbox" name="need" value="an AI assistant"><span>An AI assistant</span></label>
-        <label><input type="checkbox" name="need" value="a system for our team"><span>A system for our team</span></label>
-        <label><input type="checkbox" name="need" value="some advice"><span>Not sure yet</span></label>
+      <fieldset><legend data-ar="أحتاج إلى">I need</legend><div class="chips">
+        <label><input type="checkbox" name="need" value="a website" data-ar-value="موقع إلكتروني"><span data-ar="موقع إلكتروني">A website</span></label>
+        <label><input type="checkbox" name="need" value="a mobile app" data-ar-value="تطبيق جوال"><span data-ar="تطبيق جوال">A mobile app</span></label>
+        <label><input type="checkbox" name="need" value="an AI assistant" data-ar-value="مساعد ذكي"><span data-ar="مساعد ذكي">An AI assistant</span></label>
+        <label><input type="checkbox" name="need" value="automation" data-ar-value="أتمتة"><span data-ar="أتمتة">Automation</span></label>
+        <label><input type="checkbox" name="need" value="a business system" data-ar-value="نظام أعمال"><span data-ar="نظام أعمال">A business system</span></label>
+        <label><input type="checkbox" name="need" value="consulting" data-ar-value="استشارة"><span data-ar="استشارة">Consulting</span></label>
       </div></fieldset>
-      <fieldset><legend>When</legend><div class="chips">
-        <label><input type="radio" name="when" value="as soon as possible"><span>As soon as possible</span></label>
-        <label><input type="radio" name="when" value="in the next few months"><span>Next few months</span></label>
-        <label><input type="radio" name="when" value="no rush, just exploring"><span>Just exploring</span></label>
+      <fieldset><legend data-ar="الموعد">When</legend><div class="chips">
+        <label><input type="radio" name="when" value="as soon as possible" data-ar-value="في أقرب وقت"><span data-ar="في أقرب وقت">As soon as possible</span></label>
+        <label><input type="radio" name="when" value="in the next few months" data-ar-value="خلال الأشهر القادمة"><span data-ar="خلال الأشهر القادمة">Next few months</span></label>
+        <label><input type="radio" name="when" value="just exploring" data-ar-value="أستكشف فقط"><span data-ar="أستكشف فقط">Just exploring</span></label>
       </div></fieldset>
-      <label class="field">My business<input name="biz" type="text" placeholder="A hotel in Jeddah" autocomplete="organization"></label>
-      <div class="preview"><p id="msg" aria-live="polite"></p></div>
-      <a class="btn wide" id="send" target="_blank" rel="noopener" href="#">Open in WhatsApp</a>
+      <label class="field"><span data-ar="نشاطي">My business</span><input name="biz" type="text" placeholder="A hotel in Jeddah" data-ar-placeholder="فندق في جدة" autocomplete="organization"></label>
+      <p class="preview" id="msg" aria-live="polite"></p>
+      <a class="btn wide" id="send" target="_blank" rel="noopener" href="#" data-ar="إرسال عبر واتساب">Send on WhatsApp</a>
     </form>
   </div>
 </section>
 </main>
 
-<footer class="wrap"><span>© <span data-year>2026</span> <span data-company>GGL Co</span></span><span data-contact></span><a href="#">Back to top</a></footer>
+<footer class="wrap"><span>© <span data-year>2026</span> <bdi data-company>GGL Co</bdi></span><span data-contact></span></footer>
 
 <script src="company.js"></script>
 <script src="projects.js"></script>
 <script src="site.js"></script>
 <script src="demos.js"></script>
 <script>
-  document.title = `${COMPANY.name}: websites, apps and AI assistants`;
+  document.title = `${COMPANY.name} | ${t("Software and automation", "برمجيات وأتمتة")}`;
+  const find = slug => PROJECTS.find(p => p.slug === slug);
 
-  // hero: pick a business, try its demo
-  const PICKS = [
-    ["hotel", "Hotel", "bed", "areen-stay", "Based on the concierge we built for a hotel in Jeddah."],
-    ["quote", "Transport", "bus", "durrah", "A short version of the quote form we built for a Saudi transport company."],
-    ["sos", "Travel groups", "map", "munawwara-care", "From the app we built for Hajj and Umrah groups."],
-    ["gate", "Fleet yard", "scan", "dmtc", "From the bus yard system we're building now. Try both buses."],
-  ];
-  const picker = document.getElementById("picker"), heroPhone = document.getElementById("hero-phone"), cap = document.getElementById("hero-caption");
-  picker.innerHTML = PICKS.map(([id, t, ic], i) => `<label><input type="radio" name="biz" value="${id}"${i ? "" : " checked"}><span>${icon(ic)}${t}</span></label>`).join("");
+  document.getElementById("hero-shots").innerHTML = browserFrame(find("durrah").shots[0], false) + phoneFrame(find("areen-stay").phone);
+  document.getElementById("proof").innerHTML = PROJECTS.filter(p => p.link).map(p => `<li><b>${p.name}</b><span>${p.kind}</span>${extLink(p)}</li>`).join("");
+
+  // work
+  document.getElementById("projects").innerHTML = PROJECTS.filter(p => p.home !== false).map((p, i) => `
+    <a class="job${i ? "" : " first"}" href="project.html?p=${p.slug}">
+      <div class="job-pic">${p.shots[0] ? browserFrame(p.shots[i ? 0 : 1]) : `<div data-still="${p.demo}"></div>`}</div>
+      <div class="job-text"><p class="kind">${p.kind}${p.status ? `${t(", ", "، ")}${t(p.status.toLowerCase(), p.status)}` : ""}</p><h3>${p.name}</h3><p>${p.line}</p></div>
+    </a>`).join("");
+  document.querySelectorAll("[data-still]").forEach(s => mountDemo(s, s.dataset.still, true));
+
+  // pick a business, try its demo
+  const PICKS = [["hotel", t("Hotel", "فندق"), "bed", "areen-stay"], ["quote", t("Transport", "نقل"), "bus", "durrah"], ["sos", t("Travel groups", "مجموعات سفر"), "map", "munawwara-care"], ["gate", t("Fleet yard", "ساحة حافلات"), "scan", "dmtc"]];
+  const picker = document.getElementById("picker"), phone = document.getElementById("try-phone");
+  picker.innerHTML = PICKS.map(([id, name, ic], i) => `<label><input type="radio" name="demo" value="${id}"${i ? "" : " checked"}><span>${icon(ic)}${name}</span></label>`).join("");
   const show = id => {
-    const p = PICKS.find(p => p[0] === id);
-    heroPhone.classList.toggle("swap", heroPhone.hasChildNodes());   // no swap effect on first load
-    mountDemo(heroPhone, id);
-    cap.innerHTML = `${p[4]} <a href="project.html?p=${p[3]}">Read about it</a>`;
+    phone.classList.toggle("swap", phone.hasChildNodes());   // no swap effect on first load
+    mountDemo(phone, id);
+    document.getElementById("try-link").href = `project.html?p=${PICKS.find(p => p[0] === id)[3]}`;
   };
   picker.onchange = e => show(e.target.value);
   show(picker.querySelector(":checked").value);
 
-  // work
-  document.getElementById("projects").innerHTML = PROJECTS.map(p => `
-    <a class="job ${p.size}${p.dark ? " dark" : ""}" href="project.html?p=${p.slug}" style="--tone:${p.tone}">
-      <div class="job-text">
-        <p class="status${p.status === "Live" || p.link ? " on" : ""}">${p.status}</p>
-        <h3>${p.name}</h3><p class="kind">${p.kind}</p><p>${p.line}</p>
-        <span class="more">See the project</span>
-      </div>
-      <div class="job-pic">${p.shots[0] ? browserFrame(p.shots[0]) + (p.size === "full" ? phoneFrame(p.phone) : "") : `<div data-still="${p.demo}"></div>`}</div>
-    </a>`).join("");
-  document.querySelectorAll("[data-still]").forEach(s => mountDemo(s, s.dataset.still, true));
-
   // project brief -> WhatsApp message
   const form = document.getElementById("brief"), msg = document.getElementById("msg"), send = document.getElementById("send");
+  const list = new Intl.ListFormat(t("en-GB", "ar"), { type: "conjunction" });
   const write = () => {
     const d = new FormData(form), need = d.getAll("need"), biz = d.get("biz").trim(), when = d.get("when");
-    const what = need.length ? need.join(", ").replace(/, ([^,]*)$/, " and $1") : "some help with a project";
-    const text = `Hello, I need ${what}.${biz ? ` My business: ${biz}.` : ""}${when ? ` Timing: ${when}.` : ""}`;
+    const text = AR
+      ? `السلام عليكم، ${need.length ? `أحتاج إلى ${list.format(need)}` : "لدي مشروع أود مناقشته"}.${biz ? ` نشاطي: ${biz}.` : ""}${when ? ` الموعد: ${when}.` : ""}`
+      : `Hello, ${need.length ? `I need ${list.format(need)}` : "I'd like to discuss a project"}.${biz ? ` My business: ${biz}.` : ""}${when ? ` Timing: ${when}.` : ""}`;
     msg.textContent = text; send.href = waLink(text);
   };
   form.oninput = write; form.onsubmit = e => { e.preventDefault(); send.click(); }; write();
 
-  revealOnScroll(".head, .job, .needs, .route ol, .start-grid > *");
+  revealOnScroll(".job, .services li, .route ol, .start-grid > *");
 </script>
 </body>
 </html>

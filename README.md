@@ -10,3 +10,11 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` through any sta
 | Services, process and other home page text | `index.html` |
 | Colours, type and layout | `style.css` |
 | Logo and browser icon | `logos/mark.svg` |
+
+## Languages
+
+The site is in English and Arabic. `lang.js` picks the language: `?lang=ar` or `?lang=en` in the address, then the visitor's last choice, then their browser. Arabic text sits next to the English:
+
+- `index.html` and `project.html`: `data-ar="..."` on the same element
+- `projects.js`: the `ar` block of each project
+- `demos.js`: `DEMO_AR`, plus `t("English", "Arabic")` in the code
