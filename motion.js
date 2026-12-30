@@ -19,16 +19,14 @@
 
   const lines = (el, vars) => SplitText.create(el, { type: "lines", mask: "lines", linesClass: "ln", autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 145, duration: 1.2, stagger: 0.1, ease: out, ...vars }) });
 
-  // hero: the row of work glides along, faster while scrolling, and waits under the pointer
-  const reel = $("#reel");
-  if (reel) {
-    const loop = gsap.fromTo(reel, { xPercent: 0 }, { xPercent: AR ? 50 : -50, duration: 70, ease: "none", repeat: -1 }), box = reel.parentElement;
-    let held = false;
-    const pace = v => gsap.to(loop, { timeScale: v, duration: 0.6, overwrite: true });
-    lenis.on("scroll", ({ velocity }) => held || pace(1 + Math.min(Math.abs(velocity) / 6, 6)));
-    const hold = on => () => { held = on; pace(on ? 0 : 1); };
-    box.addEventListener("pointerenter", hold(true)); box.addEventListener("pointerleave", hold(false)); box.addEventListener("focusin", hold(true)); box.addEventListener("focusout", hold(false));
-    gsap.from(box, { y: 140, autoAlpha: 0, duration: 1.4, delay: 0.5, ease: out });
+  // hero: the two screens slide in, then lean gently with the pointer
+  const pic = $("#hero-pic");
+  if (pic) {
+    const web = pic.querySelector(".browser"), phone = pic.querySelector(".phone"), side = AR ? -1 : 1;
+    gsap.from(web, { xPercent: side * 60, duration: 1.6, delay: 0.15, ease: out });
+    gsap.from(phone, { yPercent: 130, duration: 1.5, delay: 0.5, ease: out });
+    const lean = [[web, -14], [phone, 26]].map(([el, d]) => [gsap.quickTo(el, "x", { duration: 0.9, ease: "power3" }), gsap.quickTo(el, "y", { duration: 0.9, ease: "power3" }), d]);
+    if (matchMedia("(hover: hover)").matches) $(".hero").addEventListener("pointermove", e => { const u = e.clientX / innerWidth - 0.5, v = e.clientY / innerHeight - 0.5; lean.forEach(([x, y, d]) => { x(u * d); y(v * d); }); });
   }
 
   // work: the page moves sideways while the section holds still (large screens)
@@ -45,6 +43,9 @@
       gsap.from(pic, { x: -dir * innerWidth * 0.22, ease: "none", scrollTrigger: { trigger: p, containerAnimation: move, start: AR ? "right left" : "left right", end: AR ? "left left" : "right right", scrub: true } });
       gsap.from(text, { y: 60, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: out, scrollTrigger: { trigger: p, containerAnimation: move, start: AR ? "right 45%" : "left 55%", toggleActions: "play none none reverse" } });
     });
+    // each join is sewn shut, stitch by stitch, as it crosses the screen
+    $$(".seam").forEach(s => gsap.from(s.children, { scaleX: 0, transformOrigin: AR ? "100% 50%" : "0% 50%", ease: "power2.out", duration: 0.5, stagger: 0.12,
+      scrollTrigger: { trigger: s, containerAnimation: move, start: AR ? "left 4%" : "left 96%", end: AR ? "left 52%" : "left 48%", scrub: true } }));
     // keyboard users: bring the panel that has focus into view
     const focus = e => { const i = panels.indexOf(e.target.closest(".panel")), st = move.scrollTrigger; if (i >= 0) lenis.scrollTo(st.start + (st.end - st.start) * i / (panels.length - 1), { immediate: true }); };
     const keys = e => e.target.matches(":focus-visible") && focus(e);
@@ -52,8 +53,9 @@
     return () => { root.classList.remove("sideways"); track.removeEventListener("focusin", keys); };
   });
 
-  // small screens: panels rise as they arrive
-  gsap.matchMedia().add("(max-width: 999px)", () => $$(".panel-pic").forEach(p => gsap.from(p, { y: 70, autoAlpha: 0, duration: 1, ease: out, scrollTrigger: { trigger: p, start: "top 88%" } })));
+  // small screens: panels rise as they arrive, and the joins are sewn as they pass
+  gsap.matchMedia().add("(max-width: 999px)", () => { $$(".seam").forEach(s => gsap.from(s.children, { scaleY: 0, stagger: 0.1, duration: 0.5, scrollTrigger: { trigger: s, start: "top 96%", end: "top 55%", scrub: true } }));
+    $$(".panel-pic").forEach(p => gsap.from(p, { y: 70, autoAlpha: 0, duration: 1, ease: out, scrollTrigger: { trigger: p, start: "top 88%" } })); });
 
   // services: a preview follows the pointer
   const peek = $(".peek");

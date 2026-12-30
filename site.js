@@ -12,6 +12,7 @@ document.querySelectorAll(".lang").forEach(a => {
 });
 
 const ICONS = {
+  out: '<path d="M7 17 17 7M8.5 7H17v8.5"/>',
   chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   form: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',

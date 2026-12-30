@@ -25,14 +25,17 @@
 
 <main>
 <section class="hero ink">
-  <div class="wrap hero-copy">
-    <h1 data-ar="برمجيات تدير أعمالك">Software that runs your business</h1>
-    <div class="after-title">
-      <p class="lead" data-ar="مواقع وتطبيقات وذكاء اصطناعي وأتمتة للشركات في مصر والسعودية.">Websites, apps, AI and automation for companies in Egypt and Saudi Arabia.</p>
-      <a class="btn" href="#start" data-ar="تواصل معنا">Talk to us</a>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 data-ar="برمجيات تدير أعمالك">Software that runs your business</h1>
+      <div class="after-title">
+        <p class="lead" data-ar="للشركات في مصر والسعودية.">For companies in Egypt and Saudi Arabia.</p>
+        <div class="actions"><a class="btn" href="#start" data-ar="تواصل معنا">Talk to us</a><a class="btn line" href="#work" data-ar="شاهد أعمالنا">See our work</a></div>
+      </div>
     </div>
+    <div class="hero-pic" id="hero-pic"></div>
   </div>
-  <div class="reel"><div id="reel"></div></div>
+  <ul class="proof" id="proof" aria-label="Live client work" data-ar-aria-label="أعمال قائمة لعملائنا"></ul>
 </section>
 
 <section id="work">
@@ -106,12 +109,13 @@
 <script src="demos.js"></script>
 <script>
   document.title = `${COMPANY.name} | ${t("Software and automation", "برمجيات وأتمتة")}`;
-  // hero: a moving row of real screens. The second copy only makes the loop seamless.
-  const reel = ["durrah 0", "areen-stay 0", "yosr-offscript 0", "durrah 1", "areen-stay 1", "durrah 2"].map(k => { const [slug, n] = k.split(" "), p = PROJECTS.find(p => p.slug === slug); return [p, p.shots[n]]; });
-  document.getElementById("reel").innerHTML = [0, 1].map(copy => `<div${copy ? ' inert aria-hidden="true"' : ""}>${reel.map(([p, s]) => `<a href="project.html?p=${p.slug}"><img src="${s.src}" alt="${p.name}"></a>`).join("")}</div>`).join("");
+  // hero: two real client screens, and links to the live work
+  const live = PROJECTS.filter(p => p.link);
+  document.getElementById("hero-pic").innerHTML = browserFrame(live[0].shots[0], false) + phoneFrame(live[1].phone);
+  document.getElementById("proof").innerHTML = live.map(p => `<li><a href="${p.link.url}" target="_blank" rel="noopener"><b>${p.name}</b><span>${p.kind}</span>${icon("out")}</a></li>`).join("");
 
   // work: one full-width panel each
-  document.getElementById("projects").innerHTML = PROJECTS.filter(p => p.home !== false).map(p => `
+  document.getElementById("projects").innerHTML = PROJECTS.filter(p => p.home !== false).map((p, i) => `${i ? `<div class="seam" aria-hidden="true">${"<i></i>".repeat(22)}</div>` : ""}
     <article class="panel" style="--bg:${p.bg};--fg:${p.fg}">
       <div class="panel-text">
         <p class="kind">${p.kind}${p.status ? `${t(", ", "، ")}${t(p.status.toLowerCase(), p.status)}` : ""}</p>
