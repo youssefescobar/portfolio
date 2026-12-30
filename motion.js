@@ -74,8 +74,9 @@
     .fromTo(".route ol", { "--drawn": 0 }, { "--drawn": 1, ease: "none", duration: 4 }, 0)
     .from(".route li > *", { autoAlpha: 0, y: 30, stagger: 0.45, duration: 0.8 }, 0.1);
 
-  // contact opens from a card to the full width
-  if ($(".start")) gsap.fromTo(".start", { clipPath: "inset(12% 7% 0% 7% round 48px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: ".start", start: "top 95%", end: "top 25%", scrub: true } });
+  // zigzag edges grow as their section arrives
+  $$(".edge").forEach(e => gsap.fromTo(e, { "--grow": 0.08 }, { "--grow": 1, ease: "none", scrollTrigger: { trigger: e, start: "top bottom", end: e.matches("footer") ? "top 80%" : "top 55%", scrub: true } }));
+  if ($(".case-pic.phones")) gsap.from(".case-pic.phones > *", { y: 260, duration: 1.4, stagger: 0.12, delay: 0.3, ease: out });
   if ($("#try-phone")) gsap.from("#try-phone", { y: 160, rotate: AR ? -7 : 7, ease: "none", scrollTrigger: { trigger: "#try", start: "top 90%", end: "top 20%", scrub: 0.5 } });
   $$(".case-pic .browser").forEach(b => gsap.from(b, { scale: 0.86, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: b, start: "top 95%", end: "top 35%", scrub: 0.4 } }));
   $$(".gallery .browser").forEach(b => gsap.from(b, { y: 90, autoAlpha: 0, duration: 1.1, ease: out, scrollTrigger: { trigger: b, start: "top 88%" } }));

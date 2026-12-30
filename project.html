@@ -6,6 +6,12 @@
 <script src="lang.js"></script>
 <title>Our work</title>
 <meta name="description" content="What the problem was, what we built and how it works today." data-ar-content="المشكلة، وما بنيناه، وكيف يعمل اليوم.">
+<meta property="og:title" content="Software and automation for businesses in Egypt and Saudi Arabia">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://youssefs-portfolio.vercel.app/logos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17183b">
 <link rel="icon" href="logos/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logos/icon-180.png">
@@ -20,7 +26,7 @@
   <nav aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a class="page" href="index.html#services" data-ar="خدماتنا">Services</a><a class="page" href="index.html#work" data-ar="أعمالنا">Work</a><a class="page" href="index.html#process" data-ar="كيف نعمل">How we work</a><a class="lang" href="?lang=ar" lang="ar">العربية</a><a class="btn small" href="index.html#start" data-ar="تواصل معنا">Talk to us</a></nav>
 </div></header>
 <main id="app"></main>
-<footer class="ink"><div class="wrap foot"><span>© <span data-year>2026</span> <bdi data-company>GGL Co</bdi></span><span data-contact></span></div><div class="sign-box" aria-hidden="true"><span class="sign" data-company>GGL Co</span></div></footer>
+<footer class="ink edge"><div class="wrap foot"><span>© <span data-year>2026</span> <bdi data-company>GGL Co</bdi></span><span data-contact></span></div><div class="sign-box" aria-hidden="true"><span class="sign" data-company>GGL Co</span></div></footer>
 
 <script src="company.js"></script>
 <script src="projects.js"></script>
@@ -40,10 +46,10 @@
         <div><h1>${p.name}</h1><p class="kind">${p.kind}</p></div>
         <div class="after-title"><p class="lead">${p.line}</p>${p.link ? extLink(p, "btn") : `<p class="status">${p.status}</p>`}</div>
       </div>
-      ${p.shots[0] ? `<div class="wrap case-pic"><div class="shots">${browserFrame(p.shots[0], false)}${phoneFrame(p.phone)}</div></div>` : ""}
+      ${p.shots[0] ? `<div class="wrap case-pic"><div class="shots">${browserFrame(p.shots[0], false)}${phoneFrame(p.phone)}</div></div>` : `<div class="wrap case-pic phones" aria-hidden="true"><div data-still></div>${p.second ? `<div data-still data-view="${p.second}"></div>` : ""}</div>`}
     </section>
 
-    <section class="wrap block story">
+    <section class="wrap block story edge">
       <div><h2>${t("The problem", "المشكلة")}</h2><p>${p.problem}</p></div>
       <div><h2>${t("What we built", "ما بنيناه")}</h2><p>${p.built}</p></div>
       <div><h2>${t("Today", "اليوم")}</h2><p>${p.now}</p></div>
@@ -61,6 +67,7 @@
       <a class="next" href="project.html?p=${next.slug}"><span>${t("Next project", "المشروع التالي")}</span><strong>${next.name}</strong></a>
       <a class="next ask" href="index.html#start"><span>${t("Need something like this?", "تحتاج إلى شيء مشابه؟")}</span><strong>${t("Talk to us", "تواصل معنا")}</strong></a>
     </section>`;
+  document.querySelectorAll("[data-still]").forEach(s => mountDemo(s, p.demo, true, s.dataset.view));
   if (p.demo) mountDemo(document.getElementById("demo"), p.demo);
   pageReady();
 </script>
