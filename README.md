@@ -9,7 +9,8 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` through any sta
 | The demos visitors can try | `demos.js` |
 | Services, process and other home page text | `index.html` |
 | Colours, type and layout | `style.css` |
-| Logo and browser icon | `logos/mark.svg` |
+| Browser icon | `logos/mark.svg`, and `logos/icon-180.png` for iPhone home screens |
+| Logo in the header | `logos/logo-white.svg` (use `logos/logo-navy.svg` on light backgrounds) |
 
 ## Languages
 
