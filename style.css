@@ -4,8 +4,9 @@
   --marigold: #ffc21a; --ink: #17183b; --soft: #55567a; --paper: #fff; --mist: #f0f1f8; --line: #d9dbea; --blue: #2c3fe0;
   --tone: var(--mist); --r: 28px;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 66px; }
 body { font: 400 17px/1.6 "Alexandria", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -112,7 +113,7 @@ input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 3px
 .job-text { padding: 40px 40px 0; } .job h3 { font-size: clamp(28px, 3vw, 42px); margin-top: 14px; }
 .job .kind { font-weight: 500; margin: 8px 0 16px; opacity: .8; } .job-text > p:not(.kind, .status) { max-width: 32em; }
 .status { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 500; }
-.status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; } .status.on::before { background: #16a06a; border-color: #16a06a; }
+.status::before { content: ""; width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; } .status.on::before { background: #16a06a; border-color: #16a06a; }
 .more { display: inline-block; margin-top: 20px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); } .job:hover .more { text-decoration-color: currentColor; }
 .job-pic { position: relative; flex: 1; margin-top: 36px; min-height: 300px; }
 .job-pic > * { transition: transform .5s cubic-bezier(.2, .8, .2, 1); } .job:hover .job-pic > * { transform: translateY(-10px); }
@@ -192,3 +193,46 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 }
 @media (max-width: 380px) { .phone:not(.shot) { width: 292px; } .job.narrow .job-pic > div, .job.slim .job-pic > div { margin-left: -146px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* route-map pattern on the solid colour areas, tinted by the text colour */
+.hero, .route, .start, .case-hero, .try, .next { position: relative; isolation: isolate; overflow: hidden; }
+.hero::before, .route::before, .start::before, .case-hero::before, .try::before, .next::before {
+  content: ""; position: absolute; inset: 0 -320px 0 0; z-index: -1; opacity: .1;
+  background: linear-gradient(100deg, transparent 8%, currentColor 75%); pointer-events: none;
+  mask: url(logos/pattern.svg) 0 0 / 320px; -webkit-mask: url(logos/pattern.svg) 0 0 / 320px;
+}
+.dark::before, .route::before { opacity: .13; }
+@media (max-width: 860px) { .hero::before, .route::before, .start::before, .case-hero::before, .try::before { opacity: .07; } }
+
+/* motion: one entrance for the hero, one for blocks as they scroll in, the route drawing itself */
+.btn:active, .d-opts button:active, #picker label:active span, .chips label:active span { transform: scale(.97); }
+.btn, .d-opts button, #picker span, .chips span { transition: background .15s, color .15s, border-color .15s, transform .15s; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before, .start::before, .case-hero::before { animation: drift 60s linear infinite; }
+  @keyframes drift { to { transform: translateX(-320px); } }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+  .hero-copy > *, .hero-demo, .case-title > *, .case-pic { animation: rise .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .hero-copy > :nth-child(2), .case-title > :nth-child(2) { animation-delay: .08s; }
+  .hero-copy > :nth-child(3), .case-pic { animation-delay: .16s; }
+  .hero-demo { animation-delay: .24s; }
+  .swap .screen { animation: swap .35s ease-out; }
+  @keyframes swap { from { opacity: 0; transform: translateY(14px); } }
+
+  .js .reveal { opacity: 0; transform: translateY(32px); }
+  .js .reveal.in { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .7s cubic-bezier(.2, .8, .2, 1); }
+
+  .js .route li::before { transform: scaleX(0); transform-origin: left; }
+  .js .route li::after { transform: scale(0); }
+  .js .route li > * { opacity: 0; }
+  .js .route .in li::before { transform: none; transition: transform .45s linear calc(var(--i) * .45s + .15s); }
+  .js .route .in li::after { transform: none; transition: transform .35s cubic-bezier(.3, 1.4, .6, 1) calc(var(--i) * .45s); }
+  .js .route .in li > * { opacity: 1; transition: opacity .4s calc(var(--i) * .45s + .1s); }
+
+  :root { interpolate-size: allow-keywords; }
+  .needs details::details-content { block-size: 0; overflow: clip; transition: block-size .35s cubic-bezier(.2, .8, .2, 1), content-visibility .35s allow-discrete; }
+  .needs details[open]::details-content { block-size: auto; }
+  .needs summary::after { transition: background-size .25s; }
+}
+@media (max-width: 860px) { .js .route li::before { transform-origin: top; } }
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) { .js .route li::before { transform: scaleY(0); } }

@@ -18,7 +18,7 @@
 <body class="home">
 <a class="skip" href="#work">Skip to our work</a>
 <header class="top">
-  <a class="brand" href="index.html"><img src="logos/mark.svg" alt="" width="34" height="34"><span data-company>Company Name</span></a>
+  <a class="brand" href="index.html"><img src="logos/mark.svg" alt="" width="34" height="34"><span data-company>GGL Co</span></a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#services">What we do</a><a href="#process">How it works</a><a class="btn small" href="#start">Start a project</a></nav>
 </header>
 
@@ -71,10 +71,10 @@
   <div class="wrap">
     <div class="head"><h2>How it works</h2><p>You always know which stop you're at.</p></div>
     <ol>
-      <li><h3>Talk</h3><p>Tell us what's slow or missing today. Plain words are fine.</p></li>
-      <li><h3>Plan</h3><p>We write down what the software will do and draw the screens, so you can change things while it's still easy.</p></li>
-      <li><h3>Build</h3><p>You get a working version to try early, and you see it grow from there.</p></li>
-      <li><h3>Launch</h3><p>We put it online, show your team how to use it, and stay around to look after it.</p></li>
+      <li style="--i:0"><h3>Talk</h3><p>Tell us what's slow or missing today. Plain words are fine.</p></li>
+      <li style="--i:1"><h3>Plan</h3><p>We write down what the software will do and draw the screens, so you can change things while it's still easy.</p></li>
+      <li style="--i:2"><h3>Build</h3><p>You get a working version to try early, and you see it grow from there.</p></li>
+      <li style="--i:3"><h3>Launch</h3><p>We put it online, show your team how to use it, and stay around to look after it.</p></li>
     </ol>
   </div>
 </section>
@@ -103,7 +103,7 @@
 </section>
 </main>
 
-<footer class="wrap"><span>© <span data-year>2026</span> <span data-company>Company Name</span></span><span data-contact></span><a href="#">Back to top</a></footer>
+<footer class="wrap"><span>© <span data-year>2026</span> <span data-company>GGL Co</span></span><span data-contact></span><a href="#">Back to top</a></footer>
 
 <script src="company.js"></script>
 <script src="projects.js"></script>
@@ -123,6 +123,7 @@
   picker.innerHTML = PICKS.map(([id, t, ic], i) => `<label><input type="radio" name="biz" value="${id}"${i ? "" : " checked"}><span>${icon(ic)}${t}</span></label>`).join("");
   const show = id => {
     const p = PICKS.find(p => p[0] === id);
+    heroPhone.classList.toggle("swap", heroPhone.hasChildNodes());   // no swap effect on first load
     mountDemo(heroPhone, id);
     cap.innerHTML = `${p[4]} <a href="project.html?p=${p[3]}">Read about it</a>`;
   };
@@ -150,6 +151,8 @@
     msg.textContent = text; send.href = waLink(text);
   };
   form.oninput = write; form.onsubmit = e => { e.preventDefault(); send.click(); }; write();
+
+  revealOnScroll(".head, .job, .needs, .route ol, .start-grid > *");
 </script>
 </body>
 </html>

@@ -42,3 +42,12 @@ document.querySelectorAll("[data-contact]").forEach(el => {
 
 const browserFrame = (s, lazy = true) => `<div class="browser"><i></i><img src="${s.src}" alt="${s.alt}"${lazy ? ' loading="lazy"' : ""}></div>`;
 const phoneFrame = s => `<div class="phone shot"><div class="screen"><img src="${s.src}" alt="${s.alt}" loading="lazy"></div></div>`;
+
+// Fade blocks in the first time they scroll into view. Without JavaScript, everything is simply visible.
+function revealOnScroll(selector) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  document.documentElement.classList.add("js");
+  document.querySelectorAll(selector).forEach(el => { if (!el.matches(".route ol")) el.classList.add("reveal"); io.observe(el); });
+}
