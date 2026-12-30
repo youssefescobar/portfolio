@@ -19,6 +19,18 @@
 
   const lines = (el, vars) => SplitText.create(el, { type: "lines", mask: "lines", linesClass: "ln", autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 145, duration: 1.2, stagger: 0.1, ease: out, ...vars }) });
 
+  // hero: the row of work glides along, faster while scrolling, and waits under the pointer
+  const reel = $("#reel");
+  if (reel) {
+    const loop = gsap.fromTo(reel, { xPercent: 0 }, { xPercent: AR ? 50 : -50, duration: 70, ease: "none", repeat: -1 }), box = reel.parentElement;
+    let held = false;
+    const pace = v => gsap.to(loop, { timeScale: v, duration: 0.6, overwrite: true });
+    lenis.on("scroll", ({ velocity }) => held || pace(1 + Math.min(Math.abs(velocity) / 6, 6)));
+    const hold = on => () => { held = on; pace(on ? 0 : 1); };
+    box.addEventListener("pointerenter", hold(true)); box.addEventListener("pointerleave", hold(false)); box.addEventListener("focusin", hold(true)); box.addEventListener("focusout", hold(false));
+    gsap.from(box, { y: 140, autoAlpha: 0, duration: 1.4, delay: 0.5, ease: out });
+  }
+
   // work: the page moves sideways while the section holds still (large screens)
   const track = $(".track");
   if (track) gsap.matchMedia().add("(min-width: 1000px)", () => {

@@ -20,23 +20,19 @@
 <a class="skip" href="#services" data-ar="انتقل إلى المحتوى">Skip to content</a>
 <header class="top ink"><div class="wrap">
   <a class="brand" href="index.html"><img src="logos/mark.svg" alt="" width="34" height="34"><bdi data-company>GGL Co</bdi></a>
-  <nav aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a class="page" href="#services" data-ar="خدماتنا">Services</a><a class="page" href="#work" data-ar="أعمالنا">Work</a><a class="page" href="#process" data-ar="كيف نعمل">How we work</a><a class="lang" href="?lang=ar" lang="ar">العربية</a><a class="btn small" href="#start" data-ar="تواصل معنا">Contact us</a></nav>
+  <nav aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a class="page" href="#services" data-ar="خدماتنا">Services</a><a class="page" href="#work" data-ar="أعمالنا">Work</a><a class="page" href="#process" data-ar="كيف نعمل">How we work</a><a class="lang" href="?lang=ar" lang="ar">العربية</a><a class="btn small" href="#start" data-ar="تواصل معنا">Talk to us</a></nav>
 </div></header>
 
 <main>
 <section class="hero ink">
-  <div class="hero-map" aria-hidden="true"><canvas></canvas><b data-at="28.6,26.6" data-ar="مصر">Egypt</b><b data-at="44.6,23.4" data-ar="السعودية">Saudi Arabia</b></div>
   <div class="wrap hero-copy">
-    <h1 data-ar="برمجيات وأتمتة للشركات في مصر والسعودية">Software and automation for businesses in Egypt and Saudi Arabia</h1>
+    <h1 data-ar="برمجيات تدير أعمالك">Software that runs your business</h1>
     <div class="after-title">
-      <p class="lead" data-ar="نطوّر المواقع والتطبيقات والمساعدات الذكية وأنظمة الأعمال، ونقدّم الاستشارات لتعرف من أين تبدأ.">We build websites, apps, AI assistants and business systems, and advise you on where to start.</p>
-      <div class="actions"><a class="btn" href="#start" data-ar="ابدأ مشروعك">Start a project</a><a class="btn line" href="#work" data-ar="شاهد أعمالنا">See our work</a></div>
+      <p class="lead" data-ar="مواقع وتطبيقات وذكاء اصطناعي وأتمتة للشركات في مصر والسعودية.">Websites, apps, AI and automation for companies in Egypt and Saudi Arabia.</p>
+      <a class="btn" href="#start" data-ar="تواصل معنا">Talk to us</a>
     </div>
   </div>
-  <div class="proof">
-    <h2 class="hide" data-ar="أعمال لعملائنا يمكنك فتحها الآن">Client work you can open today</h2>
-    <ul id="proof"></ul>
-  </div>
+  <div class="reel"><div id="reel"></div></div>
 </section>
 
 <section id="work">
@@ -53,7 +49,7 @@
     <li><h3 data-ar="مساعدون أذكياء">AI assistants</h3><p data-ar="يجيبون عملاءك ليلًا ونهارًا، ويحوّلون المحادثة إلى فريقك عند الحاجة.">Answer customers day and night, and pass the chat to your team when needed.</p><a class="link" href="project.html?p=areen-stay" data-ar="شاهد مساعد الفندق">See the hotel concierge</a></li>
     <li><h3 data-ar="الأتمتة">Automation</h3><p data-ar="موافقات وتقارير وتنبيهات ومتابعات تعمل دون جهد يدوي.">Approvals, reports, alerts and follow-ups that run without manual work.</p><a class="link" href="project.html?p=approval-agent" data-ar="شاهد وكيل الموافقات">See the approval agent</a></li>
     <li><h3 data-ar="أنظمة الأعمال">Business systems</h3><p data-ar="نظام واحد للطلبات والتشغيل والمستحقات بدلًا من الورق وإكسل.">One system for orders, operations and pay, in place of paper and Excel.</p><a class="link" href="project.html?p=dmtc" data-ar="شاهد نظام الأسطول">See the fleet system</a></li>
-    <li><h3 data-ar="الاستشارات">Consulting</h3><p data-ar="ندرس طريقة عملك ونوضح لك ما ينبغي أتمتته أولًا، ولماذا.">We review how you work and show you what to automate first, and why.</p><a class="link" href="#start" data-ar="تحدث معنا">Talk to us</a></li>
+    <li><h3 data-ar="الاستشارات">Consulting</h3><p data-ar="ندرس طريقة عملك ونوضح لك ما ينبغي أتمتته أولًا، ولماذا.">We review how you work and show you what to automate first, and why.</p><a class="link" href="#start" data-ar="تواصل معنا">Talk to us</a></li>
   </ul>
   <div class="peek" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
 </section>
@@ -108,10 +104,11 @@
 <script src="projects.js"></script>
 <script src="site.js"></script>
 <script src="demos.js"></script>
-<script src="map.js"></script>
 <script>
   document.title = `${COMPANY.name} | ${t("Software and automation", "برمجيات وأتمتة")}`;
-  document.getElementById("proof").innerHTML = PROJECTS.filter(p => p.link).map(p => `<li><a href="${p.link.url}" target="_blank" rel="noopener"><b>${p.name}</b><span>${p.kind}</span><bdi>${p.link.label}</bdi></a></li>`).join("");
+  // hero: a moving row of real screens. The second copy only makes the loop seamless.
+  const reel = ["durrah 0", "areen-stay 0", "yosr-offscript 0", "durrah 1", "areen-stay 1", "durrah 2"].map(k => { const [slug, n] = k.split(" "), p = PROJECTS.find(p => p.slug === slug); return [p, p.shots[n]]; });
+  document.getElementById("reel").innerHTML = [0, 1].map(copy => `<div${copy ? ' inert aria-hidden="true"' : ""}>${reel.map(([p, s]) => `<a href="project.html?p=${p.slug}"><img src="${s.src}" alt="${p.name}"></a>`).join("")}</div>`).join("");
 
   // work: one full-width panel each
   document.getElementById("projects").innerHTML = PROJECTS.filter(p => p.home !== false).map(p => `
@@ -154,7 +151,6 @@
   };
   form.oninput = write; form.onsubmit = e => { e.preventDefault(); send.click(); }; write();
 
-  mountMap(document.querySelector(".hero-map"));
   pageReady();
 </script>
 <script src="vendor/gsap.min.js"></script>
