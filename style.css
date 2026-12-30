@@ -136,11 +136,11 @@ h3 { font-size: clamp(20px, 1.5vw, 30px); }
 @media (min-width: 1000px) and (min-height: 1200px) { .phones > div, #try-phone, #demo { zoom: 1.5; } }
 .sideways .track-bar { display: block; position: absolute; inset: auto 0 0; height: 6px; background: #00000026; } .track-bar i { display: block; height: 100%; background: var(--marigold); transform: scaleX(0); transform-origin: left; } [dir=rtl] .track-bar i { transform-origin: right; }
 
-/* the projects seep into each other: the next colour cuts a zigzag into the one before, with a paler wave ahead of it */
+/* the projects seep into each other: the next colour cuts a zigzag into the one before */
 .seam { position: relative; z-index: 3; flex: none; height: 0; }
-.seam i { position: absolute; inset: auto 0 -1px; height: 52px; background: var(--bg); clip-path: polygon(0.00% 100%,7.14% 0,14.29% 100%,21.43% 0,28.57% 100%,35.71% 0,42.86% 100%,50.00% 0,57.14% 100%,64.29% 0,71.43% 100%,78.57% 0,85.71% 100%,92.86% 0,100% 100%); } .seam i:first-child { height: 84px; opacity: .45; }
+.seam i { position: absolute; inset: auto 0 -1px; height: 52px; background: var(--bg); clip-path: polygon(0.00% 100%,7.14% 0,14.29% 100%,21.43% 0,28.57% 100%,35.71% 0,42.86% 100%,50.00% 0,57.14% 100%,64.29% 0,71.43% 100%,78.57% 0,85.71% 100%,92.86% 0,100% 100%); }
 .sideways .seam { width: 0; height: 100%; } [dir=rtl] .sideways .seam, [dir=rtl].sideways .seam { scale: -1 1; }
-.sideways .seam i { inset: 0 -1px 0 auto; width: clamp(80px, 7.5vw, 190px); height: auto; clip-path: polygon(100% 0.00%,0 7.14%,100% 14.29%,0 21.43%,100% 28.57%,0 35.71%,100% 42.86%,0 50.00%,100% 57.14%,0 64.29%,100% 71.43%,0 78.57%,100% 85.71%,0 92.86%,100% 100%); } .sideways .seam i:first-child { width: clamp(130px, 12vw, 300px); height: auto; }
+.sideways .seam i { inset: 0 -1px 0 auto; width: clamp(80px, 7.5vw, 190px); height: auto; clip-path: polygon(100% 0.00%,0 7.14%,100% 14.29%,0 21.43%,100% 28.57%,0 35.71%,100% 42.86%,0 50.00%,100% 57.14%,0 64.29%,100% 71.43%,0 78.57%,100% 85.71%,0 92.86%,100% 100%); }
 
 /* services: rows from edge to edge */
 .services { border-bottom: 1px solid var(--line); }
