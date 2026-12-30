@@ -56,12 +56,9 @@ const browserFrame = (s, lazy = true) => `<div class="browser"><i></i><img src="
 const extLink = (p, cls = "link") => `<a class="${cls}" href="${p.link.url}" target="_blank" rel="noopener"><bdi>${p.link.label}</bdi></a>`;
 const phoneFrame = s => `<div class="phone shot"><div class="screen"><img src="${s.src}" alt="${s.alt}" loading="lazy"></div></div>`;
 
-// Fade blocks in the first time they scroll into view. Without JavaScript, everything is simply visible.
-function revealOnScroll(selector) {
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -8% 0px" });
-  document.documentElement.classList.add("js");
+// call at the end of a page's own script: shows the page, fits the big footer name, starts the movement
+function pageReady() {
   document.documentElement.classList.remove("wait");
-  document.querySelectorAll(selector).forEach(el => { if (!el.matches(".route ol")) el.classList.add("reveal"); io.observe(el); });
+  const word = document.querySelector(".sign"), fit = () => { word.style.fontSize = "100px"; word.style.fontSize = `${100 * word.parentElement.clientWidth / word.offsetWidth}px`; };
+  fit(); document.fonts.ready.then(fit); addEventListener("resize", fit);
 }

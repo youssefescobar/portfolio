@@ -77,7 +77,7 @@ const DEMOS = (() => {
 
   /* Hotel: the AI concierge */
   function hotel(root) {
-    root.innerHTML = `<div class="d-bar" style="--c:#12304f;--t:#fff"><b>${T("Hotel concierge")}</b><span>${T("Answers day and night")}</span></div><div class="d-chat" role="log" aria-live="polite" tabindex="0" aria-label="${T("Chat")}"></div><div class="d-foot"></div>`;
+    root.innerHTML = `<div class="d-bar" style="--c:#12304f;--t:#fff"><b>${T("Hotel concierge")}</b><span>${T("Answers day and night")}</span></div><div class="d-chat" data-lenis-prevent role="log" aria-live="polite" tabindex="0" aria-label="${T("Chat")}"></div><div class="d-foot"></div>`;
     const log = root.querySelector(".d-chat"), foot = root.querySelector(".d-foot");
     let ar = AR, busy = 0;
     const say = (html, who = "bot", rtl = false) => { log.append(el(`<div class="d-msg ${who}"${rtl ? ' dir="rtl" lang="ar"' : ' dir="ltr" lang="en"'}>${html}</div>`)); log.scrollTop = log.scrollHeight; };
@@ -136,7 +136,7 @@ const DEMOS = (() => {
   }
 
   /* Groups: hold for SOS, then see the leader's side */
-  function sos(root) {
+  function sos(root, later) {
     const HOLD = 1500; // the real app asks for 3 seconds
     const mapSvg = alert => `<svg viewBox="0 0 280 250" class="d-map" role="img" aria-label="${T("Map of the group")}${alert ? T(", one pilgrim marked in red") : ""}">
       <rect width="280" height="250" fill="#e4ede8"/><path d="M-10 70 120 95 300 40M60-10 95 260M190-10 175 260M-10 190 300 165" stroke="#fff" stroke-width="16" fill="none"/>
@@ -155,14 +155,14 @@ const DEMOS = (() => {
     const leader = () => {
       root.innerHTML = `<div class="d-bar" style="--c:#b91c1c;--t:#fff"><b>${T("Leader's phone")}</b><span>${T("SOS from Hajja Amina, just now")}</span></div>
         <div class="d-body flush">${mapSvg(true)}<div class="d-pad"><h4>${T("120 m from you")}</h4>${btns([["go", T("I'm on my way")]], "main")}</div></div>`;
-      const go = root.querySelector("button"); go.focus({ preventScroll: true });
+      const go = root.querySelector("button"); if (!later) go.focus({ preventScroll: true });
       go.onclick = () => { root.querySelector(".d-pad").innerHTML = `<p class="d-ok">${icon("check")} ${T("Amina can see you're coming")}</p>${btns([["r", T("Start again")]])}`; root.querySelector(".d-pad button").onclick = pilgrim; };
     };
-    pilgrim();
+    later ? leader() : pilgrim();
   }
 
   /* Bus yard: the gate check */
-  function gate(root) {
+  function gate(root, bus) {
     const BUS = {
       214: [[T("Safety inspection"), 1], [T("Has a job order today"), 1], [T("Driver matches the order"), 1]],
       "087": [[T("Safety inspection"), 0, T("Front left tyre not OK")], [T("Has a job order today"), 1], [T("Driver matches the order"), 1]],
@@ -195,7 +195,7 @@ const DEMOS = (() => {
         if (k === "ask") out.innerHTML = `<p class="d-hint">${T("Sent to the readiness team. Only they can allow it, and they have to write down why.")}</p>${again()}`;
       };
     };
-    idle();
+    bus ? check(bus) : idle();
   }
 
   /* Agent: waits for approval */
@@ -216,7 +216,8 @@ const DEMOS = (() => {
 })();
 
 // Put a demo inside a phone frame. still: just a picture of it, not usable.
-function mountDemo(slot, id, still = false) {
+// view: which moment to show in a picture.
+function mountDemo(slot, id, still = false, view) {
   slot.innerHTML = `<div class="phone"${still ? ' inert aria-hidden="true"' : ""}><div class="screen demo"></div></div>`;
-  DEMOS[id](slot.querySelector(".screen"));
+  DEMOS[id](slot.querySelector(".screen"), view);
 }

@@ -14,12 +14,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="case">
-<header class="top"><div class="wrap">
+<header class="top ink"><div class="wrap">
   <a class="brand" href="index.html"><img src="logos/mark.svg" alt="" width="34" height="34"><bdi data-company>GGL Co</bdi></a>
   <nav aria-label="Main" data-ar-aria-label="القائمة الرئيسية"><a class="page" href="index.html#services" data-ar="خدماتنا">Services</a><a class="page" href="index.html#work" data-ar="أعمالنا">Work</a><a class="page" href="index.html#process" data-ar="كيف نعمل">How we work</a><a class="lang" href="?lang=ar" lang="ar">العربية</a><a class="btn small" href="index.html#start" data-ar="تواصل معنا">Contact us</a></nav>
 </div></header>
 <main id="app"></main>
-<footer class="wrap"><span>© <span data-year>2026</span> <bdi data-company>GGL Co</bdi></span><span data-contact></span></footer>
+<footer class="ink"><div class="wrap foot"><span>© <span data-year>2026</span> <bdi data-company>GGL Co</bdi></span><span data-contact></span></div><div class="sign-box" aria-hidden="true"><span class="sign" data-company>GGL Co</span></div></footer>
 
 <script src="company.js"></script>
 <script src="projects.js"></script>
@@ -34,10 +34,10 @@
   document.querySelector('meta[name="description"]').content = p.line;
 
   document.getElementById("app").innerHTML = `
-    <section class="ink pattern">
+    <section class="case-hero" style="--bg:${p.bg};--fg:${p.fg}">
       <div class="wrap case-title">
         <div><h1>${p.name}</h1><p class="kind">${p.kind}</p></div>
-        <div><p class="lead">${p.line}</p>${p.link ? extLink(p, "btn") : `<p class="status">${p.status}</p>`}</div>
+        <div class="after-title"><p class="lead">${p.line}</p>${p.link ? extLink(p, "btn") : `<p class="status">${p.status}</p>`}</div>
       </div>
       ${p.shots[0] ? `<div class="wrap case-pic"><div class="shots">${browserFrame(p.shots[0], false)}${phoneFrame(p.phone)}</div></div>` : ""}
     </section>
@@ -48,20 +48,25 @@
       <div><h2>${t("Today", "اليوم")}</h2><p>${p.now}</p></div>
     </section>
 
-    <section class="block mist"><div class="wrap"><h2>${t("Main features", "أهم المزايا")}</h2>
+    <section class="block mist"><div class="wrap"><h2 class="rise">${t("Main features", "أهم المزايا")}</h2>
       <ul class="features">${p.features.map(([ic, name, d]) => `<li>${icon(ic)}<div><h3>${name}</h3><p>${d}</p></div></li>`).join("")}</ul>
     </div></section>
 
     ${p.shots.length > 1 ? `<section class="wrap block gallery">${p.shots.slice(1).map(s => browserFrame(s)).join("")}</section>` : ""}
 
-    ${p.demo ? `<section class="block ink pattern"><div class="wrap try-grid"><div><h2>${t("Try it yourself", "جرّب بنفسك")}</h2><p class="lead">${t("A small version with made-up data.", "نموذج مصغّر ببيانات غير حقيقية.")}</p></div><div id="demo"></div></div></section>` : ""}
+    ${p.demo ? `<section id="try"><div class="try-pick ink"><h2 class="rise">${t("Try it yourself", "جرّب بنفسك")}</h2><p class="lead">${t("A small version with made-up data.", "نموذج مصغّر ببيانات غير حقيقية.")}</p></div><div class="try-stage" style="background:${p.bg}"><div id="demo"></div></div></section>` : ""}
 
-    <section class="wrap block ends"${p.demo || p.shots.length < 2 ? ' style="padding-top:var(--space)"' : ""}>
+    <section class="ends">
       <a class="next" href="project.html?p=${next.slug}"><span>${t("Next project", "المشروع التالي")}</span><strong>${next.name}</strong></a>
       <a class="next ask" href="index.html#start"><span>${t("Need something like this?", "تحتاج إلى شيء مشابه؟")}</span><strong>${t("Start a project", "ابدأ مشروعك")}</strong></a>
     </section>`;
   if (p.demo) mountDemo(document.getElementById("demo"), p.demo);
-  revealOnScroll(".story > *, .features li, .gallery .browser, .next");
+  pageReady();
 </script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

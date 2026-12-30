@@ -1,8 +1,9 @@
 // The work shown on the site. Order here = order on the home page (the first one is featured).
+// bg, fg: panel and text colour. second: another moment of the demo, shown next to the first.
 // ar: the same fields in Arabic. demo: id in demos.js. home: false keeps a project off the home page list.
 const PROJECTS = [
   {
-    slug: "durrah", name: "Durrah Al Munawwara", kind: "Transport, Saudi Arabia",
+    slug: "durrah", bg: "#e9dfd2", fg: "#17183b", name: "Durrah Al Munawwara", kind: "Transport, Saudi Arabia",
     link: { label: "munawwara.com", url: "https://www.munawwara.com" },
     line: "A website with online quotes, an AI assistant for customers and one console for staff.",
     problem: "Staff answered the same questions about buses, routes and prices one at a time, by phone and WhatsApp.",
@@ -45,7 +46,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: "areen-stay", name: "Areen Stay", kind: "Hotel, Jeddah",
+    slug: "areen-stay", bg: "#0f3150", fg: "#fff", name: "Areen Stay", kind: "Hotel, Jeddah",
     link: { label: "areenstay.com", url: "https://www.areenstay.com" },
     line: "A hotel website with an AI concierge that takes booking requests, and an app for staff.",
     problem: "Guests had no website to see rooms or ask a question. All they had was a phone number.",
@@ -82,7 +83,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: "munawwara-care", name: "Munawwara Care", kind: "Hajj and Umrah, Saudi Arabia",
+    slug: "munawwara-care", bg: "#0d5b41", fg: "#fff", name: "Munawwara Care", kind: "Hajj and Umrah, Saudi Arabia",
     link: { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.munawwaracare.android&hl=en" },
     line: "A mobile app that keeps pilgrim groups together with a live map, calls and an SOS button.",
     problem: "Group leaders were guiding pilgrims through crowded places with WhatsApp groups and phone calls.",
@@ -96,7 +97,7 @@ const PROJECTS = [
       ["bus", "Trip details", "Hotels, buses, attendance and meeting points."],
       ["globe", "Eight languages", "Including Arabic, English, Urdu and Turkish."],
     ],
-    shots: [], demo: "sos",
+    shots: [], demo: "sos", second: true,
     ar: {
       kind: "حج وعمرة، السعودية",
       line: "تطبيق جوال يُبقي مجموعات الحجاج معًا بخريطة مباشرة ومكالمات وزر استغاثة.",
@@ -114,7 +115,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: "dmtc", name: "DMTC Bus Movement", kind: "Fleet operations, Saudi Arabia", status: "In development",
+    slug: "dmtc", bg: "#2c3a9e", fg: "#fff", name: "DMTC Bus Movement", kind: "Fleet operations, Saudi Arabia", status: "In development",
     line: "A system that replaces paper at a bus yard, from the gate to the driver's pay.",
     problem: "Every bus in and out was written down by hand. Pay, fines and repairs were worked out later from paper.",
     built: "An app in Arabic and English for job orders, safety inspections, gate scans, maintenance, fines and driver pay.",
@@ -127,7 +128,7 @@ const PROJECTS = [
       ["wrench", "Maintenance and parts", "Faults, repairs and warehouse requests for each bus."],
       ["history", "Full history", "Every scan, change and approval, with who and when."],
     ],
-    shots: [], demo: "gate",
+    shots: [], demo: "gate", second: "214",
     ar: {
       name: "نظام حركة حافلات DMTC", kind: "تشغيل أساطيل، السعودية", status: "قيد التطوير",
       line: "نظام يحل محل الورق في ساحة الحافلات، من البوابة إلى مستحقات السائق.",
@@ -145,7 +146,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: "yosr-offscript", name: "Yosr OffScript", kind: "Videography, Egypt and the Gulf",
+    slug: "yosr-offscript", bg: "#0b0b0d", fg: "#fff", name: "Yosr OffScript", kind: "Videography, Egypt and the Gulf",
     link: { label: "yosroffscript.me", url: "https://yosroffscript.me" },
     line: "A film portfolio where every clip plays smoothly on any phone and browser.",
     problem: "Films shot on an iPhone looked great on a Mac and didn't play at all in many other browsers.",
@@ -176,7 +177,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: "approval-agent", name: "Approval agent", kind: "Automation, our own demo", status: "Demo", home: false,
+    slug: "approval-agent", bg: "#4a2fae", fg: "#fff", name: "Approval agent", kind: "Automation, our own demo", status: "Demo", home: false,
     line: "An AI agent that prepares the work, then waits for a person to approve it.",
     problem: "AI can take on a lot of office work, but most companies don't want it acting on its own.",
     built: "A working example that reads a test report, finds similar past problems, drafts a ticket, then stops and waits.",

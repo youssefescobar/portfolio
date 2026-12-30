@@ -18,3 +18,7 @@ The site is in English and Arabic. `lang.js` picks the language: `?lang=ar` or `
 - `index.html` and `project.html`: `data-ar="..."` on the same element
 - `projects.js`: the `ar` block of each project
 - `demos.js`: `DEMO_AR`, plus `t("English", "Arabic")` in the code
+
+## Movement
+
+`motion.js` drives all animation and `map.js` draws the hero map. Libraries are copied into `vendor/`, so nothing loads from another site: [GSAP](https://gsap.com) with ScrollTrigger and SplitText (free under its [standard license](https://gsap.com/standard-license)) and [Lenis](https://github.com/darkroomengineering/lenis) (MIT). Visitors who ask for less motion get a still page.
